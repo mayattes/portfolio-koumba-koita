@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio de Koumba KOITA, consultante IA et automatisation junior : agents IA, MVP, no-code, automatisation et solutions métier.">
+  <meta name="theme-color" content="#f8f1e8">
+  <title>Koumba KOITA — Consultante IA & Automatisation Junior</title>
+  <style>
+    :root {
+      --cream: #fbf7f1;
+      --paper: #fffdf9;
+      --peach: #f4ded0;
+      --terracotta: #c96743;
+      --terracotta-dark: #a94f31;
+      --sand: #ead8c6;
+      --sage: #6f8580;
+      --teal: #245d5e;
+      --brown: #38241c;
+      --text: #2d2926;
+      --muted: #6f6862;
+      --line: #eadfd5;
+      --shadow: 0 16px 45px rgba(83, 53, 37, 0.08);
+      --radius-xl: 32px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 5%, rgba(244, 222, 208, .68), transparent 25rem),
+        radial-gradient(circle at 95% 20%, rgba(111, 133, 128, .10), transparent 25rem),
+        var(--cream);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .container { width: min(1160px, 92vw); margin-inline: auto; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(251, 247, 241, .88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(234, 223, 213, .9);
+    }
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      text-decoration: none;
+      min-width: max-content;
+    }
+    .monogram-small {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #d79a7e;
+      border-radius: 50%;
+      color: var(--brown);
+      font: 600 1.42rem/1 Georgia, serif;
+      background: rgba(255, 253, 249, .85);
+      position: relative;
+    }
+    .monogram-small::after {
+      content: "✦";
+      position: absolute;
+      top: 4px;
+      right: 6px;
+      color: var(--terracotta);
+      font-size: .55rem;
+    }
+    .brand-name {
+      display: block;
+      color: var(--brown);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.22rem;
+      line-height: 1.1;
+    }
+    .brand-role { display: block; color: var(--terracotta-dark); font-size: .78rem; margin-top: 4px; }
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a { text-decoration: none; font-size: .94rem; color: #4f4944; }
+    .nav-links a:hover { color: var(--terracotta-dark); }
+    .nav-cta, .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 9px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 750;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .nav-cta { padding: 11px 17px; color: white !important; background: var(--terracotta); }
+    .nav-cta:hover, .btn.primary:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(169, 79, 49, .2); }
+    .menu-button { display: none; border: 0; background: transparent; font-size: 1.5rem; color: var(--brown); cursor: pointer; }
+
+    .hero { padding: 88px 0 64px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.03fr .97fr; gap: 54px; align-items: center; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      color: var(--terracotta-dark);
+      background: rgba(244, 222, 208, .7);
+      border: 1px solid rgba(215, 154, 126, .25);
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3 { color: var(--brown); }
+    h1 {
+      margin: 22px 0 13px;
+      font: 500 clamp(3.2rem, 7vw, 6.3rem)/.96 Georgia, "Times New Roman", serif;
+      letter-spacing: -.055em;
+    }
+    .hero-role { margin: 0 0 22px; color: var(--terracotta-dark); font-size: clamp(1.1rem, 2vw, 1.45rem); font-weight: 680; }
+    .hero-copy { max-width: 660px; margin: 0; color: var(--muted); font-size: 1.13rem; }
+    .contact-inline { display: flex; flex-wrap: wrap; gap: 17px 25px; margin-top: 25px; color: #4d4b48; }
+    .contact-inline a, .contact-inline span { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+    .contact-inline b { color: var(--teal); font-size: 1.03rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn { min-height: 48px; padding: 12px 20px; border: 1px solid transparent; }
+    .btn.primary { color: white; background: var(--terracotta); }
+    .btn.secondary { color: var(--terracotta-dark); background: rgba(255,255,255,.65); border-color: #d98e70; }
+    .btn.secondary:hover { background: white; transform: translateY(-2px); }
+
+    .hero-art {
+      min-height: 505px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      border-radius: 44% 56% 46% 54% / 48% 36% 64% 52%;
+      background:
+        radial-gradient(circle at 70% 25%, rgba(255,255,255,.75), transparent 32%),
+        linear-gradient(145deg, #f6dfd0 0%, #efc8af 65%, #e5b18f 100%);
+      box-shadow: var(--shadow);
+      isolation: isolate;
+    }
+    .hero-art::before, .hero-art::after { content: ""; position: absolute; border-radius: 50%; z-index: -1; }
+    .hero-art::before { width: 310px; height: 310px; border: 1px solid rgba(169,79,49,.42); background: rgba(255,253,249,.42); }
+    .hero-art::after { width: 110px; height: 110px; right: 3%; bottom: 2%; background: rgba(111,133,128,.25); }
+    .monogram-large { font: 500 clamp(6rem, 13vw, 10.7rem)/1 Georgia, serif; color: var(--brown); letter-spacing: -.12em; transform: translateX(-.07em); }
+    .spark { position: absolute; top: 24%; right: 22%; color: var(--terracotta-dark); font-size: 1.7rem; }
+    .leaf {
+      position: absolute;
+      left: 12%; bottom: 12%;
+      width: 135px; height: 190px;
+      border-left: 3px solid var(--sage);
+      border-radius: 50%;
+      transform: rotate(-22deg);
+      opacity: .8;
+    }
+    .leaf i { position: absolute; width: 39px; height: 17px; border: 2px solid var(--sage); border-radius: 100% 0 100% 0; background: rgba(255,255,255,.15); }
+    .leaf i:nth-child(1) { left: -3px; top: 28px; transform: rotate(22deg); }
+    .leaf i:nth-child(2) { left: 10px; top: 65px; transform: rotate(20deg); }
+    .leaf i:nth-child(3) { left: 24px; top: 105px; transform: rotate(14deg); }
+    .leaf i:nth-child(4) { left: -38px; top: 48px; transform: rotate(-32deg); }
+    .leaf i:nth-child(5) { left: -29px; top: 91px; transform: rotate(-26deg); }
+    .quote {
+      position: absolute;
+      right: 8%; bottom: 9%;
+      width: min(255px, 55%);
+      padding: 16px 17px;
+      border-radius: 18px;
+      background: rgba(255,253,249,.82);
+      border: 1px solid rgba(255,255,255,.7);
+      box-shadow: 0 12px 35px rgba(91,53,35,.12);
+      color: #60463b;
+      font: italic .96rem/1.5 Georgia, serif;
+    }
+
+    section { padding: 70px 0; }
+    .section-heading { display: flex; justify-content: space-between; gap: 25px; align-items: end; margin-bottom: 28px; }
+    .section-heading h2 { margin: 0; font: 500 clamp(2rem, 4vw, 3.4rem)/1 Georgia, serif; letter-spacing: -.035em; }
+    .section-heading p { max-width: 610px; margin: 0; color: var(--muted); }
+    .section-kicker { display: block; margin-bottom: 10px; color: var(--terracotta-dark); font-size: .78rem; font-weight: 850; letter-spacing: .13em; text-transform: uppercase; }
+
+    .about-panel {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 35px;
+      padding: 34px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      background: rgba(255,253,249,.88);
+      box-shadow: var(--shadow);
+    }
+    .about-panel h3 { margin: 0 0 12px; font: 500 2rem/1.1 Georgia, serif; }
+    .about-panel p { margin: 0; color: var(--muted); }
+    .values { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .value-card { padding: 17px; border-radius: var(--radius-md); border: 1px solid var(--line); background: #fffaf5; }
+    .value-icon { width: 39px; height: 39px; display: grid; place-items: center; margin-bottom: 10px; border-radius: 50%; color: var(--terracotta-dark); background: var(--peach); }
+    .value-card strong { display: block; color: var(--brown); margin-bottom: 4px; }
+    .value-card span { color: var(--muted); font-size: .9rem; }
+
+    .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .project-card {
+      position: relative;
+      min-height: 245px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: rgba(255,253,249,.91);
+      box-shadow: 0 10px 30px rgba(83,53,37,.055);
+      overflow: hidden;
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+    .project-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .project-card::after { content: ""; position: absolute; width: 90px; height: 90px; right: -35px; top: -35px; border-radius: 50%; background: rgba(244,222,208,.55); }
+    .project-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 15px; color: white; background: var(--teal); font-size: 1.25rem; }
+    .project-card:nth-child(even) .project-icon { background: var(--terracotta); }
+    .project-card h3 { margin: 18px 0 7px; font-size: 1.18rem; }
+    .project-card p { margin: 0; color: var(--muted); font-size: .94rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+    .tags span { padding: 5px 9px; border-radius: 999px; color: #72574a; background: #f7e9df; font-size: .76rem; font-weight: 700; }
+
+    .skills-layout { display: grid; grid-template-columns: .9fr 1.1fr; gap: 20px; }
+    .skills-note, .skills-list { padding: 28px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: rgba(255,253,249,.9); box-shadow: var(--shadow); }
+    .skills-note h3 { margin: 0 0 12px; font: 500 1.75rem/1.15 Georgia, serif; }
+    .skills-note p { margin: 0; color: var(--muted); }
+    .skills-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
+    .skill { min-height: 86px; display: flex; flex-direction: column; justify-content: center; gap: 5px; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: #fffaf5; }
+    .skill b { color: var(--teal); font-size: 1rem; }
+    .skill span { color: #5d5650; font-size: .84rem; }
+
+    .timeline { position: relative; display: grid; gap: 13px; padding-left: 28px; }
+    .timeline::before { content: ""; position: absolute; top: 12px; bottom: 12px; left: 8px; width: 1px; background: #d6a991; }
+    .timeline-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255,253,249,.9);
+    }
+    .timeline-item::before { content: ""; position: absolute; left: -26px; top: 25px; width: 12px; height: 12px; border-radius: 50%; background: var(--teal); border: 3px solid var(--cream); }
+    .timeline-item:nth-child(2)::before { background: var(--terracotta); }
+    .timeline-item strong { color: var(--brown); }
+    .timeline-item p { margin: 3px 0 0; color: var(--muted); font-size: .91rem; }
+    .timeline-date { color: var(--terracotta-dark); font-weight: 780; white-space: nowrap; }
+
+    .cta-panel {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 35px;
+      align-items: center;
+      padding: 42px;
+      border-radius: var(--radius-xl);
+      color: white;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(255,255,255,.13), transparent 20rem),
+        linear-gradient(135deg, #a94f31 0%, #c96e49 58%, #d88864 100%);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .cta-panel h2 { margin: 0 0 12px; color: white; font: 500 clamp(2.15rem, 4vw, 3.5rem)/1 Georgia, serif; }
+    .cta-panel p { margin: 0; color: rgba(255,255,255,.86); }
+    .cta-box { padding: 22px; border-radius: 20px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.23); }
+    .cta-box a { color: white; text-decoration: none; }
+    .cta-box div { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+    .cta-panel .btn { margin-top: 15px; color: var(--terracotta-dark); background: white; }
+
+    footer { padding: 30px 0 42px; color: var(--muted); font-size: .88rem; }
+    .footer-row { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+    @media (max-width: 940px) {
+      .nav-links { display: none; position: absolute; left: 4vw; right: 4vw; top: 70px; padding: 18px; flex-direction: column; align-items: stretch; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); box-shadow: var(--shadow); }
+      .nav-links.open { display: flex; }
+      .menu-button { display: block; }
+      .hero-grid, .about-panel, .skills-layout, .cta-panel { grid-template-columns: 1fr; }
+      .hero-art { min-height: 410px; }
+      .projects-grid { grid-template-columns: repeat(2, 1fr); }
+      .section-heading { display: block; }
+      .section-heading p { margin-top: 12px; }
+    }
+
+    @media (max-width: 620px) {
+      .hero { padding-top: 55px; }
+      h1 { font-size: clamp(3rem, 17vw, 4.5rem); }
+      .hero-art { min-height: 330px; }
+      .quote { width: 64%; right: 5%; font-size: .84rem; }
+      .projects-grid, .values, .skills-list { grid-template-columns: 1fr; }
+      .timeline-item { grid-template-columns: 1fr; gap: 5px; }
+      .timeline-date { white-space: normal; }
+      .about-panel, .skills-note, .skills-list, .cta-panel { padding: 23px; }
+      .brand-role { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#accueil" aria-label="Accueil — Koumba KOITA">
+        <span class="monogram-small">KK</span>
+        <span><span class="brand-name">Koumba KOITA</span><span class="brand-role">Consultante IA & Automatisation Junior</span></span>
+      </a>
+      <button class="menu-button" type="button" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#accueil">Accueil</a>
+        <a href="#projets">Projets</a>
+        <a href="#competences">Compétences</a>
+        <a href="#formation">Formation</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cta" href="mailto:tessay@hotmail.fr">Me contacter ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Consultante IA & Automatisation Junior</span>
+          <h1>Koumba<br>KOITA</h1>
+          <p class="hero-role">IA appliquée · Agents IA · Automatisation · Product Building</p>
+          <p class="hero-copy">Je conçois des solutions IA simples, utiles et centrées sur l’humain. J’aime transformer une idée ou un besoin métier en un MVP clair, fiable et réellement utilisable.</p>
+          <div class="contact-inline">
+            <span><b>●</b> Paris</span>
+            <a href="mailto:tessay@hotmail.fr"><b>✉</b> tessay@hotmail.fr</a>
+            <a href="tel:+33616146174"><b>☎</b> 06 16 14 61 74</a>
+          </div>
+          <div class="hero-actions">
+            <a class="btn primary" href="#projets">Découvrir mes projets →</a>
+            <a class="btn secondary" href="assets/CV_Koumba_KOITA.pdf" download>Télécharger mon CV</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Monogramme décoratif KK">
+          <span class="spark">✦</span>
+          <div class="monogram-large">KK</div>
+          <div class="leaf" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="quote">« L’IA prend tout son sens lorsqu’elle simplifie le travail et laisse plus de place à l’humain. »</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="apropos">
+      <div class="container">
+        <div class="about-panel">
+          <div>
+            <span class="section-kicker">À propos</span>
+            <h3>Une approche calme, concrète et attentive.</h3>
+            <p>Curieuse et rigoureuse, j’accompagne la création de solutions IA et d’automatisations qui simplifient réellement les opérations. Discrète, fiable et à l’écoute, je privilégie une démarche structurée : comprendre le besoin, aller à l’essentiel, tester et livrer un résultat clair. Mon expérience en support VIP et infrastructure m’a aussi appris l’importance de la confidentialité, de la pédagogie et de la qualité de service.</p>
+          </div>
+          <div class="values">
+            <div class="value-card"><span class="value-icon">◎</span><strong>Centrée utilisateur</strong><span>Des solutions pensées pour les usages réels.</span></div>
+            <div class="value-card"><span class="value-icon">✓</span><strong>Concrète & fiable</strong><span>Des outils simples, testables et documentés.</span></div>
+            <div class="value-card"><span class="value-icon">◇</span><strong>Responsable</strong><span>Une IA maîtrisée, avec contrôle humain.</span></div>
+            <div class="value-card"><span class="value-icon">↗</span><strong>Orientée résultats</strong><span>Des livrables qui créent une valeur visible.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projets">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="section-kicker">Réalisations</span><h2>Projets IA</h2></div>
+          <p>Des produits et automatisations conçus autour de besoins concrets : confiance, analyse documentaire, sécurité, efficacité commerciale et gain de temps.</p>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card"><div class="project-icon">◈</div><h3>SafeMind</h3><p>Évaluation de la fiabilité d’une décision IA, avec score de vigilance, risques et recommandations.</p><div class="tags"><span>Fiabilité IA</span><span>Produit</span><span>Analyse</span></div></article>
+          <article class="project-card"><div class="project-icon">✓</div><h3>SafeBuy</h3><p>Plateforme d’analyse de fiabilité de sites e-commerce, avec alertes et verdict compréhensible.</p><div class="tags"><span>E-commerce</span><span>API</span><span>Scoring</span></div></article>
+          <article class="project-card"><div class="project-icon">▤</div><h3>Due Diligence IA</h3><p>Copilote de pré-analyse documentaire avec synthèse, risques, pièces manquantes et recommandations.</p><div class="tags"><span>Documents</span><span>Risques</span><span>MVP client</span></div></article>
+          <article class="project-card"><div class="project-icon">↗</div><h3>Relances Devis</h3><p>Automatisation des relances commerciales J+2, J+5 et J+10 avec modes supervisé et automatique.</p><div class="tags"><span>Make</span><span>Airtable</span><span>Gmail</span></div></article>
+          <article class="project-card"><div class="project-icon">▧</div><h3>Agent Facture</h3><p>Extraction structurée des informations de factures vers n8n grâce à un Custom GPT et un webhook.</p><div class="tags"><span>OpenAPI</span><span>n8n</span><span>Webhooks</span></div></article>
+          <article class="project-card"><div class="project-icon">⌕</div><h3>Agent SEO</h3><p>Analyse de SERP, génération de brief SEO, recommandations E-E-A-T, métadonnées et audit automatique.</p><div class="tags"><span>SEO</span><span>SERP</span><span>Agent IA</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="competences">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="section-kicker">Savoir-faire</span><h2>Compétences</h2></div>
+          <p>Un profil hybride qui relie compréhension métier, expérience utilisateur, automatisation et mise en œuvre technique.</p>
+        </div>
+        <div class="skills-layout">
+          <div class="skills-note"><h3>Créer des solutions utiles, sans complexité inutile.</h3><p>Je sais cadrer un besoin, construire un parcours MVP, connecter des outils et présenter un résultat lisible à des interlocuteurs techniques ou métier.</p></div>
+          <div class="skills-list">
+            <div class="skill"><b>IA appliquée</b><span>Agents IA, LLM, contrôle humain</span></div>
+            <div class="skill"><b>Prompting</b><span>Prompts structurés, analyse, restitution</span></div>
+            <div class="skill"><b>Automatisation</b><span>n8n, Make, Airtable, Gmail</span></div>
+            <div class="skill"><b>Intégrations</b><span>APIs REST, OpenAPI, webhooks</span></div>
+            <div class="skill"><b>Produit</b><span>MVP, parcours, UX, documentation</span></div>
+            <div class="skill"><b>Développement</b><span>Next.js, TypeScript, Node.js, Prisma</span></div>
+            <div class="skill"><b>Déploiement</b><span>Vercel, GitHub, GitHub Actions</span></div>
+            <div class="skill"><b>Infrastructure</b><span>Support VIP, sécurité, fiabilité</span></div>
+            <div class="skill"><b>Organisation</b><span>Tests, documentation, amélioration continue</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="formation">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="section-kicker">Parcours</span><h2>Formation</h2></div>
+          <p>Une base solide en infrastructure et développement, complétée aujourd’hui par une spécialisation en produit, automatisation et agents IA.</p>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item"><div><strong>Bachelor Product Owner IA & No Code — STUDI</strong><p>Product management, solutions IA, automatisation et outils no-code · Formation à distance</p></div><span class="timeline-date">Début septembre 2026</span></div>
+          <div class="timeline-item"><div><strong>Formation IA, No-Code & Agents IA — Millenium / theyo</strong><p>LLM, prompting, RAG, Make, n8n, APIs, agents IA et solutions SaaS · Formation à distance</p></div><span class="timeline-date">En cours</span></div>
+          <div class="timeline-item"><div><strong>Administrateur Systèmes, Réseaux, Cloud et Sécurité — Wild Code School</strong><p>Paris</p></div><span class="timeline-date">2024–2025</span></div>
+          <div class="timeline-item"><div><strong>Certifications Inforensic, Pentest & TSRIT — M2i</strong><p>Paris 12 Reuilly</p></div><span class="timeline-date">2016–2020</span></div>
+          <div class="timeline-item"><div><strong>Développeur Fullstack Web & Mobile — Le Réacteur</strong><p>Paris</p></div><span class="timeline-date">2018</span></div>
+          <div class="timeline-item"><div><strong>DAEU A — Université Paris IV</strong><p>Paris</p></div><span class="timeline-date">2004–2005</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="cta-panel">
+          <div><span class="section-kicker" style="color:#ffe5d7">Contact</span><h2>Envie d’échanger sur vos projets ?</h2><p>Je recherche une première opportunité en IA appliquée, automatisation, Product Building ou gestion de projet IA, en CDI, mission encadrée ou portage salarial.</p></div>
+          <div class="cta-box">
+            <div>● Paris</div>
+            <div><a href="mailto:tessay@hotmail.fr">✉ tessay@hotmail.fr</a></div>
+            <div><a href="tel:+33616146174">☎ 06 16 14 61 74</a></div>
+            <a class="btn" href="mailto:tessay@hotmail.fr?subject=Échange%20à%20propos%20de%20votre%20portfolio">Me contacter →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row"><span>© 2026 Koumba KOITA</span><span>Portfolio IA & Automatisation · Paris</span></div>
+  </footer>
+
+  <script>
+    const button = document.querySelector('.menu-button');
+    const menu = document.querySelector('.nav-links');
+    button.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      button.setAttribute('aria-expanded', String(open));
+      button.textContent = open ? '×' : '☰';
+    });
+    menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      menu.classList.remove('open');
+      button.setAttribute('aria-expanded', 'false');
+      button.textContent = '☰';
+    }));
+  </script>
+</body>
+</html>
